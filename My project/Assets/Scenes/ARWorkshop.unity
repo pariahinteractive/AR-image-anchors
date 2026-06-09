@@ -361,6 +361,7 @@ GameObject:
   - component: {fileID: 278254117}
   - component: {fileID: 278254116}
   - component: {fileID: 278254118}
+  - component: {fileID: 278254119}
   m_Layer: 0
   m_Name: XR Origin
   m_TagString: Untagged
@@ -442,12 +443,26 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 278254113}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2698c73b9c7d44a9690500cb84fb1779, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_ContentPrefab: {fileID: 3124356611680077476, guid: eac5dee865ea646a9bd3c4da0b4f7d8e, type: 3}
+--- !u!114 &278254119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 278254113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 414a78723c1fc4099b8d5d7abee421b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ContentPrefab: {fileID: 3124356611680077476, guid: eac5dee865ea646a9bd3c4da0b4f7d8e, type: 3}
+  m_AnchorManager: {fileID: 278254116}
 --- !u!1 &588090815
 GameObject:
   m_ObjectHideFlags: 0
