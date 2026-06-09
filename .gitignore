@@ -1,0 +1,40 @@
+# Unity generated
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+
+# Xcode / Apple
+*.xcworkspace
+*.xcodeproj
+DerivedData/
+*.DS_Store
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Crash logs
+mono_crash.*.json
+
+# Unity Package Manager cache (not needed in repo)
+[Pp]ackages/[Pp]ackages.lock.json
