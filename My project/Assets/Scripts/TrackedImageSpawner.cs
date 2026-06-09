@@ -3,8 +3,9 @@ using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
-// p1-03-follow: spawns content on first detection and repositions it every frame.
-// AF 6.0.6: subscribe to trackablesChanged (not the deprecated trackedImagesChanged).
+// p1-04-tracking-state: spawns content on detect, follows while tracking is solid,
+// hides when tracking is lost, and destroys on remove.
+// AF 6.0.6: `removed` is KeyValuePair<TrackableId, ARTrackedImage> — use .Key.
 [RequireComponent(typeof(ARTrackedImageManager))]
 public class TrackedImageSpawner : MonoBehaviour
 {
@@ -30,7 +31,17 @@ public class TrackedImageSpawner : MonoBehaviour
         {
             if (!m_Spawned.TryGetValue(image.trackableId, out var go))
                 continue;
-            go.transform.SetPositionAndRotation(image.transform.position, image.transform.rotation);
+
+            bool tracking = image.trackingState == TrackingState.Tracking;
+            go.SetActive(tracking);
+            if (tracking)
+                go.transform.SetPositionAndRotation(image.transform.position, image.transform.rotation);
+        }
+
+        foreach (var removed in args.removed)
+        {
+            if (m_Spawned.Remove(removed.Key, out var go))
+                Destroy(go);
         }
     }
 }
