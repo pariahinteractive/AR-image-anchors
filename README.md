@@ -9,7 +9,7 @@ Hands-on Unity AR workshop. Detects image markers and spawns 3D content on them 
 | Engine | Unity 6 (6000.0.x) |
 | AR SDK | AR Foundation 6.0.6 |
 | Platform plugin | Apple ARKit XR Plugin 6.0.6 |
-| Render pipeline | URP |
+| Render pipeline | Built-in |
 | Target device | iPad Pro (LiDAR) |
 | Distribution | TestFlight |
 
