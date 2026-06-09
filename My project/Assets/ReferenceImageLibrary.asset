@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: ReferenceImageLibrary
+  m_EditorClassIdentifier: 
+  m_GuidLow: 5008998649888050735
+  m_GuidHigh: 9698750725040870533
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 5387771452867552391
+      m_GuidHigh: 13021070920699670183
+    m_SerializedTextureGuid:
+      m_GuidLow: 10723341447517442518
+      m_GuidHigh: 7323424296280659739
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4883253340044514643
+      m_GuidHigh: 11568553212871809433
+    m_SerializedTextureGuid:
+      m_GuidLow: 6116504948405636042
+      m_GuidHigh: 16904381144588656760
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(1)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4926473633592643842
+      m_GuidHigh: 17966519132354087602
+    m_SerializedTextureGuid:
+      m_GuidLow: 14165997696189769571
+      m_GuidHigh: 15729691493416028155
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(2)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5560497308685929092
+      m_GuidHigh: 3239396104822414236
+    m_SerializedTextureGuid:
+      m_GuidLow: 3772873626496166909
+      m_GuidHigh: 7788711273696982393
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(3)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4933693489803085747
+      m_GuidHigh: 15428197242180863911
+    m_SerializedTextureGuid:
+      m_GuidLow: 10728485371156972609
+      m_GuidHigh: 9296132522490480185
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(4)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5483282212506077073
+      m_GuidHigh: 13209142649762693040
+    m_SerializedTextureGuid:
+      m_GuidLow: 4919622165325850477
+      m_GuidHigh: 18051565058932943049
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(5)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5537175755784205018
+      m_GuidHigh: 15684827369509912482
+    m_SerializedTextureGuid:
+      m_GuidLow: 3760678818022354901
+      m_GuidHigh: 11668229661757783051
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(6)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5248327269961788580
+      m_GuidHigh: 10920428685396791722
+    m_SerializedTextureGuid:
+      m_GuidLow: 3797074787180708978
+      m_GuidHigh: 17099043380695521529
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(7)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5737144186415029513
+      m_GuidHigh: 4547101663150789812
+    m_SerializedTextureGuid:
+      m_GuidLow: 1466205101387398349
+      m_GuidHigh: 888873169077023659
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(8)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4903573633714441255
+      m_GuidHigh: 12740147651265954697
+    m_SerializedTextureGuid:
+      m_GuidLow: 2609458350914813344
+      m_GuidHigh: 11807470766803582104
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(9)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5066311480230557708
+      m_GuidHigh: 3694215305247144090
+    m_SerializedTextureGuid:
+      m_GuidLow: 15280714798699584463
+      m_GuidHigh: 11970405099418919674
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(10)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5155670335971712482
+      m_GuidHigh: 3159463166349788551
+    m_SerializedTextureGuid:
+      m_GuidLow: 13009687599564980498
+      m_GuidHigh: 7812812672936505672
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(11)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5562525575978675943
+      m_GuidHigh: 2527482329872672667
+    m_SerializedTextureGuid:
+      m_GuidLow: 9532505135301005709
+      m_GuidHigh: 13683940923681211001
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(12)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5409879964345948705
+      m_GuidHigh: 4500422691323241397
+    m_SerializedTextureGuid:
+      m_GuidLow: 11842969492346228326
+      m_GuidHigh: 2725093462267621947
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(13)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5518987196206119043
+      m_GuidHigh: 12263194789113730713
+    m_SerializedTextureGuid:
+      m_GuidLow: 15282162245392734205
+      m_GuidHigh: 5941207615988153019
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(14)
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4793290031233509283
+      m_GuidHigh: 351638060825066384
+    m_SerializedTextureGuid:
+      m_GuidLow: 353362146304094753
+      m_GuidHigh: 791658508026676409
+    m_Size: {x: 0.2032, y: 0.2032}
+    m_SpecifySize: 1
+    m_Name: ar_marker(15)
+    m_Texture: {fileID: 0}
