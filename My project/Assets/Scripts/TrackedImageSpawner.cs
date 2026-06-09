@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
-// p1-02-spawn: spawns a content instance when a marker is first detected.
+// p1-03-follow: spawns content on first detection and repositions it every frame.
 // AF 6.0.6: subscribe to trackablesChanged (not the deprecated trackedImagesChanged).
 [RequireComponent(typeof(ARTrackedImageManager))]
 public class TrackedImageSpawner : MonoBehaviour
@@ -24,7 +24,13 @@ public class TrackedImageSpawner : MonoBehaviour
         {
             var go = Instantiate(m_ContentPrefab, image.transform.position, image.transform.rotation);
             m_Spawned[image.trackableId] = go;
-            Debug.Log($"[TrackedImageSpawner] Spawned for: {image.referenceImage.name}");
+        }
+
+        foreach (var image in args.updated)
+        {
+            if (!m_Spawned.TryGetValue(image.trackableId, out var go))
+                continue;
+            go.transform.SetPositionAndRotation(image.transform.position, image.transform.rotation);
         }
     }
 }
