@@ -1,25 +1,61 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
-// p2-02-lock: anchor once, from a solid pose only.
-// Guards with a HashSet so each marker is anchored exactly once.
-// Also checks updated events — a marker may be added with a poor first pose
-// and only reach solid Tracking a frame or two later.
-//
-// AF 6.0.6: TryAddAnchorAsync(Pose) returns Awaitable<Result<ARAnchor>>.
-// Check result.status.IsSuccess(), then use result.value.
+// Part 2 end state + per-marker content.
+// Each reference image maps to its own prefab by name. If a name has no match,
+// m_FallbackPrefab spawns instead — missing mappings are visible, not silent.
 [RequireComponent(typeof(ARTrackedImageManager))]
 public class AnchoredImageSpawner : MonoBehaviour
 {
-    [SerializeField] GameObject m_ContentPrefab;
+    [Serializable]
+    public struct MarkerEntry
+    {
+        public string markerName; // must match the Name field in the XRReferenceImageLibrary
+        public GameObject prefab;
+    }
+
+    [SerializeField] MarkerEntry[] m_Markers;
+    [SerializeField] GameObject m_FallbackPrefab; // assign the placeholder cube — used when no name matches
     [SerializeField] ARAnchorManager m_AnchorManager;
 
     ARTrackedImageManager m_ImageManager;
     readonly HashSet<TrackableId> m_Anchored = new();
+    Dictionary<string, GameObject> m_PrefabMap;
 
-    void Awake() => m_ImageManager = GetComponent<ARTrackedImageManager>();
+    void Awake()
+    {
+        m_ImageManager = GetComponent<ARTrackedImageManager>();
+        BuildMap();
+    }
+
+    void BuildMap()
+    {
+        m_PrefabMap = new Dictionary<string, GameObject>(m_Markers.Length);
+
+        foreach (var entry in m_Markers)
+        {
+            if (string.IsNullOrEmpty(entry.markerName) || entry.prefab == null) continue;
+            m_PrefabMap[entry.markerName] = entry.prefab;
+        }
+
+        // Warn at startup for every library entry that has no mapped prefab.
+        var library = m_ImageManager.referenceLibrary;
+        if (library == null) return;
+        for (int i = 0; i < library.count; i++)
+            if (!m_PrefabMap.ContainsKey(library[i].name))
+                Debug.LogWarning($"[AnchoredImageSpawner] '{library[i].name}' has no prefab mapped — fallback will be used.");
+    }
+
+    GameObject PrefabFor(ARTrackedImage image)
+    {
+        if (m_PrefabMap.TryGetValue(image.referenceImage.name, out var prefab))
+            return prefab;
+        Debug.LogWarning($"[AnchoredImageSpawner] No entry for '{image.referenceImage.name}' — using fallback.");
+        return m_FallbackPrefab;
+    }
 
     void OnEnable()  => m_ImageManager.trackablesChanged.AddListener(OnChanged);
     void OnDisable() => m_ImageManager.trackablesChanged.RemoveListener(OnChanged);
@@ -28,7 +64,6 @@ public class AnchoredImageSpawner : MonoBehaviour
     {
         foreach (var image in args.added)
             TryAnchor(image);
-
         foreach (var image in args.updated)
             TryAnchor(image);
     }
@@ -38,7 +73,6 @@ public class AnchoredImageSpawner : MonoBehaviour
         if (m_Anchored.Contains(image.trackableId)) return;
         if (image.trackingState != TrackingState.Tracking) return;
 
-        // Reserve immediately — prevent concurrent calls from anchoring the same marker twice.
         m_Anchored.Add(image.trackableId);
 
         var pose = new Pose(image.transform.position, image.transform.rotation);
@@ -46,12 +80,15 @@ public class AnchoredImageSpawner : MonoBehaviour
 
         if (!result.status.IsSuccess())
         {
-            m_Anchored.Remove(image.trackableId); // allow retry on a later frame
+            m_Anchored.Remove(image.trackableId);
             return;
         }
 
+        var prefab = PrefabFor(image);
+        if (prefab == null) return;
+
         var anchor = result.value;
-        var content = Instantiate(m_ContentPrefab, anchor.transform.position, anchor.transform.rotation);
+        var content = Instantiate(prefab, anchor.transform.position, anchor.transform.rotation);
         content.transform.SetParent(anchor.transform, true);
     }
 }
