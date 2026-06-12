@@ -448,7 +448,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2698c73b9c7d44a9690500cb84fb1779, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ContentPrefab: {fileID: 3124356611680077476, guid: eac5dee865ea646a9bd3c4da0b4f7d8e, type: 3}
+  m_Markers: []
+  m_FallbackPrefab: {fileID: 0}
 --- !u!114 &278254119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -461,7 +462,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 414a78723c1fc4099b8d5d7abee421b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ContentPrefab: {fileID: 3124356611680077476, guid: eac5dee865ea646a9bd3c4da0b4f7d8e, type: 3}
+  m_Markers:
+  - markerName: ar_marker_2J
+    prefab: {fileID: 2103596365190971499, guid: 8d91944d292a14d39b2107dae26b48c3, type: 3}
+  - markerName: ar_marker_3Alisa
+    prefab: {fileID: 2103596365190971499, guid: 8d91944d292a14d39b2107dae26b48c3, type: 3}
+  - markerName: ar_marker_4Stina
+    prefab: {fileID: 8446208687997076286, guid: efe7497c495c74090b79b376e5869843, type: 3}
+  - markerName: ar_marker_5Tiffany
+    prefab: {fileID: 8446208687997076286, guid: efe7497c495c74090b79b376e5869843, type: 3}
+  - markerName: ar_marker_6Nour
+    prefab: {fileID: 8554036926232458671, guid: 0a2c2b87e39fc4627a30f3c670864ee3, type: 3}
+  - markerName: ar_marker_7Marlon
+    prefab: {fileID: 8977605954066455498, guid: ca775b834492746eb93794537957e53f, type: 3}
+  - markerName: ar_marker_8Mariana
+    prefab: {fileID: 8536700667454036731, guid: 5d5c8cceec1ec4e9e9221dce5df908cc, type: 3}
+  - markerName: ar_marker_9Kayley
+    prefab: {fileID: 8607727094813833548, guid: 05ceb98db8f0b40d8a2dc8494df0dd91, type: 3}
+  - markerName: ar_marker_10Kayhanirani
+    prefab: {fileID: 8413490001783209484, guid: 75231f36b615f47889e61a67de8c9f07, type: 3}
+  - markerName: ar_marker_11Jason
+    prefab: {fileID: 6521293129358179339, guid: a42acb9c971544ef1af61d38907b6bf5, type: 3}
+  - markerName: ar_marker_12Isa
+    prefab: {fileID: 6416744945408035417, guid: 56d363a4c64254386b0eb31593c3e07e, type: 3}
+  - markerName: ar_marker_13Hunter
+    prefab: {fileID: 6121291606216952367, guid: d8dc68057046041d585b9fa157e1b50d, type: 3}
+  - markerName: ar_marker_14Aisha
+    prefab: {fileID: 3755589723184876921, guid: 6f313f002baea4dc2a6dc3da15942669, type: 3}
+  - markerName: ar_marker_15Elsa
+    prefab: {fileID: 7702642314768584788, guid: 453d835f33e2f451889f13447816bb4a, type: 3}
+  m_FallbackPrefab: {fileID: 3469788005111819918, guid: 48fad8e8779594931b75e074b58773a9, type: 3}
   m_AnchorManager: {fileID: 278254116}
 --- !u!1 &588090815
 GameObject:
